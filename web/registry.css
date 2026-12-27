@@ -1,0 +1,21 @@
+.rtab{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.rtab th,.rtab td{border-bottom:1px solid #D5DDEA;padding:6px 4px;text-align:left;vertical-align:top}
+.rtab td.src{color:#4A5A74;font-size:12px}
+.gr{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}
+.gr-공식{background:#DCE9FB;color:#1B4A91}
+.gr-등록{background:#D6F0E0;color:#17653A}
+.gr-법정{background:#E8E4F6;color:#4A3C94}
+.gr-범위{background:#FFF1CC;color:#7A5A00}
+.gr-확인{background:#FBDADA;color:#9B1C1C}
+#rout .box,#xout .box{background:#F4F7FC;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:13px}
+#rout .bad,#xout .bad{color:#9B1C1C}
+#rout .ok,#xout .ok{color:#17653A}
+.gbtns{display:flex;gap:8px;margin-top:8px}
+
+/* 2026-11-25 입력 칸이 세로 배치에서 찌그러지던 것(flex:1) 고침. 누르기 쉬운 높이, PC 에서는 가운데 한 칸 */
+body.mn .mwrap{max-width:760px;margin-left:auto;margin-right:auto}
+body.mn .rt-in{flex:none;width:100%;box-sizing:border-box;height:48px;margin-top:4px}
+body.mn .fl{display:block;margin-top:10px;font-size:13px;font-weight:600;color:var(--ink3)}
+body.mn .card.white{border-top:3px solid var(--blue)}
+body.mn input[type=file]{width:100%;padding:12px;border:1px dashed var(--line2);border-radius:var(--r-m);background:var(--soft)}
+body.mn .rtab{display:block;overflow-x:auto}

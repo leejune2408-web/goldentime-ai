@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#EDF1F7">
+<link rel="stylesheet" href="/citizen2.css">
+<link rel="stylesheet" href="/replay.css">
+<link rel="stylesheet" href="/vendor/leaflet.css">
+<link rel="stylesheet" href="/replay_day.css">
+<title>폭우 날 다시 보기 · 골든타임 AI</title>
+</head>
+<body class="rp">
+<div class="rwrap">
+  <header class="rhead">
+    <a class="back" href="/">홈</a>
+    <h1 id="headline">실제 폭우 날, 이 앱은 언제 알렸을까</h1>
+    <p class="sub">2026년 여름 실제 10분 강우를 넣고, 그해 자료를 학습에서 뺀 AI로 다시 계산했어요</p>
+    <div class="rd-days" role="tablist" aria-label="날짜 고르기" id="days"></div>
+    <p id="dTitle" class="rd-title"></p>
+  </header>
+
+  <div class="ctl" role="group" aria-label="시간 조절">
+    <button id="play" class="round navy" type="button" aria-label="재생"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="playIc" d="M7 4v16l13-8z"/></svg></button>
+    <div class="ctl-m">
+      <div class="ctl-t"><span id="now" class="now">--:--</span><span id="cnt" class="tof"></span></div>
+      <input id="sl" type="range" min="0" max="0" value="0" aria-label="시각">
+      <div id="marks" class="marks" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <section class="rd-grid">
+    <div class="rd-mapbox">
+      <div id="rmap" class="rd-map" aria-label="전국 지하차도 단계 지도"></div>
+      <div class="rd-legend"><span class="lg s0">올라간 단계 없음</span><span class="lg s1">지켜보기</span><span class="lg s2">우회 고려</span><span class="lg s3">우회 권장</span><span class="lg s4">진입 자제 권고</span></div>
+      <div class="rd-bars" id="bars" aria-label="단계별 지하차도 수"></div>
+    </div>
+
+    <div class="rd-side">
+      <div class="rd-card" id="fCard">
+        <span class="rd-k">지켜보는 지하차도</span>
+        <span id="fName" class="rd-name">-</span>
+        <span id="fArea" class="rd-sub"></span>
+        <span class="row"><span id="fChip" class="chip lv-chip">-</span><span id="fMin" class="rd-min"></span></span>
+        <p id="fWhy" class="rd-why"></p>
+        <p id="fReal" class="rd-real"></p>
+      </div>
+      <div class="rd-phone" aria-label="휴대폰 알림 재현">
+        <div class="ph-h"><span>이 지하차도를 지켜봤다면 받았을 알림</span></div>
+        <ol id="notes" class="rd-notes"><li class="empty">아직 알림 없음</li></ol>
+      </div>
+      <div class="rd-off">
+        <span class="rd-k">정부 지하차도 침수 위험 경보(시군 단위)와 비교</span>
+        <ol id="offi" class="rd-offi"></ol>
+      </div>
+    </div>
+  </section>
+  <p id="note" class="foot"></p>
+  <p class="foot">지도의 점을 누르면 그 지하차도를 지켜볼 수 있어요. 단계 규칙은 지금 앱과 같아요. 지켜보기는 조용한 알림, 우회 고려 이상은 소리 알림이에요.</p>
+</div>
+<script src="/vendor/leaflet.js"></script>
+<script src="/replay_day.js"></script>
+</body>
+</html>

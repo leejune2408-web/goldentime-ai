@@ -1,0 +1,21 @@
+.rpt{background:var(--bg);padding-bottom:32px}
+.rwrap{max-width:680px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 20px 24px;display:flex;flex-direction:column;gap:12px}
+.rwrap h1{margin:4px 0 0;font-size:24px;font-weight:600;letter-spacing:-.01em}.rwrap h2{margin:16px 0 0;font-size:16px;font-weight:600}
+.rpt .sub{margin:4px 0 0;display:block;font-size:14px;line-height:1.6;color:var(--ink2)}
+#checks{display:flex;flex-direction:column;gap:8px}
+.ck>summary{align-items:flex-start}
+.ck>summary .lt{flex:1;min-width:0}
+.ck>summary b{font-size:15px;font-weight:600;line-height:1.4}
+.ck>summary .lt span{font-size:13px;line-height:1.5;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ck-tag{flex:none;padding:2px 7px;border-radius:5px;background:var(--pale);color:var(--blue-tx);font-size:12px;font-weight:500;white-space:nowrap;margin-top:1px}
+.ck>summary::after{margin-top:6px}
+.fold-b ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.fold-b li{font-size:14px;line-height:1.6;color:var(--ink)}
+.fold-b ul.lim li{color:var(--ink3)}
+.plain{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:14px 16px 14px 34px;display:flex;flex-direction:column;gap:4px}.plain li{font-size:14px;line-height:1.6;color:var(--ink3)}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:16px;margin:0}.mc h3{margin:0 0 6px;font-size:15px;font-weight:600}.mc p{margin:0;font-size:14px;line-height:1.65;color:var(--ink3)}
+.live{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:16px;display:block;position:static;height:auto;overflow:visible}
+.live .k{font-size:12px;font-weight:500;color:var(--ink2)}
+.live .big{font-size:18px;font-weight:600;margin:6px 0 4px;line-height:1.45;color:var(--ink);min-height:0;padding:0;background:none;display:block}
+.live .note{margin:6px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink3)}
+.live ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.55;color:var(--ink3)}

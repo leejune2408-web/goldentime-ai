@@ -1,0 +1,809 @@
+{
+ "made": "2026-11-26",
+ "use": "'만약' 3D와 시나리오 화면에만 쓴다. 공개 단계 계산(jamgi/tiers.py 를 부르는 live)에는 넣지 않는다.",
+ "counts": {
+  "공식": 2,
+  "지도 측정": 97,
+  "못 채움": 4
+ },
+ "sites": {
+  "seo-666130a5": {
+   "lat": 37.564146,
+   "lon": 126.976222,
+   "box_length": 121.0,
+   "grade": "공식",
+   "source": "국토부 시설물안전법 대상 지하차도 현황 2026-09-17(data.go.kr 15124755) '소공 지하보차도' 서울특별시 중구 연장",
+   "method": "목록의 연장 값(이름과 자치구가 같음). 폭은 목록에 없음"
+  },
+  "seo-fd943e53": {
+   "lat": 37.547296,
+   "lon": 126.968336,
+   "box_length": 90.0,
+   "grade": "공식",
+   "source": "국토부 시설물안전법 대상 지하차도 현황 2026-09-17(data.go.kr 15124755) '숙명여대지하차도' 서울특별시 용산구 연장",
+   "method": "목록의 연장 값(이름과 자치구가 같음). 폭은 목록에 없음"
+  },
+  "seo-o1056163923": {
+   "lat": 37.565253,
+   "lon": 127.155914,
+   "box_length": 61.4,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 1056163923",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o1125640021": {
+   "lat": 37.569273,
+   "lon": 127.006606,
+   "box_length": 14.6,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 1125640021",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o1191862041": {
+   "lat": 37.566603,
+   "lon": 127.155208,
+   "box_length": 70.7,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 1191862041",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o1339185570": {
+   "lat": 37.569519,
+   "lon": 127.156712,
+   "box_length": 52.3,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 1339185570, 1339185571",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o1384102034": {
+   "lat": 37.503597,
+   "lon": 127.075062,
+   "box_length": 31.2,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 1384102034",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o1432598090": {
+   "lat": 37.557334,
+   "lon": 127.174779,
+   "box_length": 32.9,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 1432598090",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o1436691208": {
+   "lat": 37.456762,
+   "lon": 126.920648,
+   "box_length": 166.0,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 1436691208",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o1453258731": {
+   "lat": 37.437185,
+   "lon": 127.063326,
+   "box_length": 51.1,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 1453258731",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o1481462645": {
+   "lat": 37.662264,
+   "lon": 127.016884,
+   "box_length": 35.4,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 1481462645",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o1495371406": {
+   "lat": 37.559837,
+   "lon": 126.940383,
+   "box_length": 36.2,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 1495371406",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o1509433291": {
+   "lat": 37.504409,
+   "lon": 126.978486,
+   "box_length": 31.3,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 1509433291",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o1536175891": {
+   "lat": 37.566618,
+   "lon": 127.151144,
+   "box_length": 34.6,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 1536175891",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o154281569": {
+   "lat": 37.45697,
+   "lon": 127.095302,
+   "box_length": 1106.7,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 154281569",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o1572088799": {
+   "lat": 37.468926,
+   "lon": 126.883552,
+   "box_length": 41.8,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 1572088799",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o172058980": {
+   "lat": 37.528492,
+   "lon": 127.077942,
+   "box_length": 66.4,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 172058980",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o172263032": {
+   "lat": 37.510772,
+   "lon": 126.953324,
+   "box_length": 559.6,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 172263032",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o173586644": {
+   "lat": 37.468768,
+   "lon": 126.962479,
+   "box_length": 136.4,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 173586644",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o178441451": {
+   "lat": 37.490192,
+   "lon": 127.002184,
+   "box_length": 400.4,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 178441451",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o184083104": {
+   "lat": 37.567758,
+   "lon": 126.995175,
+   "box_length": 205.5,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 184083104",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o186410700": {
+   "lat": 37.473797,
+   "lon": 127.060842,
+   "box_length": 1162.9,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 186410700",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o186410705": {
+   "lat": 37.443275,
+   "lon": 127.076315,
+   "box_length": 1031.6,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 186410705, 37395795",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o199637137": {
+   "lat": 37.591562,
+   "lon": 126.965108,
+   "box_length": 483.7,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 199637137, 237899606",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o205405106": {
+   "lat": 37.481563,
+   "lon": 127.135717,
+   "box_length": 65.5,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 205405106",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o226738945": {
+   "lat": 37.580921,
+   "lon": 126.816937,
+   "box_length": 443.2,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 226738945",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o244221645": {
+   "lat": 37.559778,
+   "lon": 126.989997,
+   "box_length": 73.3,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 244221645, 768399562",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o244399272": {
+   "lat": 37.554451,
+   "lon": 126.980034,
+   "box_length": 53.4,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 244399272",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o256125343": {
+   "lat": 37.469911,
+   "lon": 126.948934,
+   "box_length": 48.8,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 256125343",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o275627431": {
+   "lat": 37.48262,
+   "lon": 127.078119,
+   "box_length": 153.2,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 275627431",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o279281619": {
+   "lat": 37.584774,
+   "lon": 126.819531,
+   "box_length": 59.9,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 279281619",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o282194888": {
+   "lat": 37.516719,
+   "lon": 127.008431,
+   "box_length": 64.4,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 282194888",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o306024698": {
+   "lat": 37.556993,
+   "lon": 126.992101,
+   "box_length": 110.2,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 306024698",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o312242670": {
+   "lat": 37.595868,
+   "lon": 126.799049,
+   "box_length": 58.5,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 312242670, 1383581277",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o312242841": {
+   "lat": 37.590113,
+   "lon": 126.80149,
+   "box_length": 59.5,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 312242841",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o320463177": {
+   "lat": 37.562551,
+   "lon": 126.996183,
+   "box_length": 273.2,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 320463177",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o344056788": {
+   "lat": 37.555527,
+   "lon": 126.896937,
+   "box_length": 82.2,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 344056788",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o359930734": {
+   "lat": 37.516576,
+   "lon": 126.940869,
+   "box_length": 59.6,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 359930734",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o364000305": {
+   "lat": 37.547532,
+   "lon": 127.004138,
+   "box_length": 31.7,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 364000305",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o369900376": {
+   "lat": 37.575727,
+   "lon": 127.169302,
+   "box_length": 46.6,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 369900376",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o369925236": {
+   "lat": 37.456754,
+   "lon": 127.046908,
+   "box_length": 72.3,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 369925236",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o370736544": {
+   "lat": 37.463772,
+   "lon": 127.024183,
+   "box_length": 32.8,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 370736544",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o375713494": {
+   "lat": 37.444843,
+   "lon": 127.057376,
+   "box_length": 68.8,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 375713494",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o37930252": {
+   "lat": 37.60892,
+   "lon": 126.9541,
+   "box_length": 617.9,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 37930252",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o37930346": {
+   "lat": 37.611539,
+   "lon": 126.989632,
+   "box_length": 824.6,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 37930346",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o37930783": {
+   "lat": 37.551491,
+   "lon": 126.984821,
+   "box_length": 1283.4,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 37930783",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o381204497": {
+   "lat": 37.595847,
+   "lon": 126.983676,
+   "box_length": 294.0,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 381204497",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o403136402": {
+   "lat": 37.487567,
+   "lon": 126.912744,
+   "box_length": 60.9,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 403136402",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o412420687": {
+   "lat": 37.518928,
+   "lon": 126.969612,
+   "box_length": 64.1,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 412420687",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o413461654": {
+   "lat": 37.50679,
+   "lon": 126.835192,
+   "box_length": 34.3,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 413461654",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o432172980": {
+   "lat": 37.45165,
+   "lon": 127.051393,
+   "box_length": 74.3,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 432172980",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o432182632": {
+   "lat": 37.449315,
+   "lon": 127.077449,
+   "box_length": 44.6,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 432182632",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o464903609": {
+   "lat": 37.474274,
+   "lon": 127.140269,
+   "box_length": 463.2,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 464903609",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o468220707": {
+   "lat": 37.492616,
+   "lon": 126.943553,
+   "box_length": 313.0,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 468220707",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o469280634": {
+   "lat": 37.638297,
+   "lon": 127.052695,
+   "box_length": 43.7,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 469280634",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o470800888": {
+   "lat": 37.546299,
+   "lon": 127.120915,
+   "box_length": 77.5,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 470800888",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o47099292": {
+   "lat": 37.58575,
+   "lon": 126.804233,
+   "box_length": 602.2,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 47099292",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o47233621": {
+   "lat": 37.529706,
+   "lon": 126.863372,
+   "box_length": 102.3,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 47233621",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o47377263": {
+   "lat": 37.537847,
+   "lon": 126.842886,
+   "box_length": 413.7,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 47377263",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o475190608": {
+   "lat": 37.532269,
+   "lon": 126.922077,
+   "box_length": 53.9,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 475190608",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o47702127": {
+   "lat": 37.531275,
+   "lon": 126.875949,
+   "box_length": 401.0,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 47702127",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o478543903": {
+   "lat": 37.459448,
+   "lon": 126.89122,
+   "box_length": 45.2,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 478543903",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o497857733": {
+   "lat": 37.47039,
+   "lon": 126.986559,
+   "box_length": 92.6,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 497857733",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o517318140": {
+   "lat": 37.57288,
+   "lon": 126.98786,
+   "box_length": 161.0,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 517318140, 670402099, 717851361",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o522941410": {
+   "lat": 37.45289,
+   "lon": 127.058707,
+   "box_length": 58.9,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 522941410",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o537736897": {
+   "lat": 37.586495,
+   "lon": 126.798393,
+   "box_length": 252.6,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 537736897",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o542683436": {
+   "lat": 37.68915,
+   "lon": 127.046346,
+   "box_length": 78.6,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 542683436",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o547990912": {
+   "lat": 37.571764,
+   "lon": 126.871119,
+   "box_length": 59.1,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 547990912",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o554727794": {
+   "lat": 37.485771,
+   "lon": 126.830338,
+   "box_length": 81.1,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 554727794",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o590233055": {
+   "lat": 37.484621,
+   "lon": 126.840022,
+   "box_length": 33.3,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 590233055",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o590233099": {
+   "lat": 37.483542,
+   "lon": 126.838242,
+   "box_length": 37.3,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 590233099",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o607913401": {
+   "lat": 37.591438,
+   "lon": 126.989758,
+   "box_length": 42.0,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 607913401",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o613982597": {
+   "lat": 37.566342,
+   "lon": 126.896796,
+   "box_length": 30.0,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 613982597",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o614205831": {
+   "lat": 37.503025,
+   "lon": 126.885953,
+   "box_length": 40.2,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 614205831",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o618121292": {
+   "lat": 37.585787,
+   "lon": 126.815043,
+   "box_length": 51.9,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 618121292",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o623419821": {
+   "lat": 37.61237,
+   "lon": 127.112055,
+   "box_length": 104.8,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 623419821",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o667811740": {
+   "lat": 37.683949,
+   "lon": 127.05276,
+   "box_length": 90.1,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 667811740",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o73550864": {
+   "lat": 37.56977,
+   "lon": 126.995405,
+   "box_length": 187.1,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 73550864",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o75113082": {
+   "lat": 37.525833,
+   "lon": 126.920062,
+   "box_length": 295.1,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 75113082",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o770899737": {
+   "lat": 37.577181,
+   "lon": 126.993788,
+   "box_length": 316.3,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 770899737",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o776660278": {
+   "lat": 37.506484,
+   "lon": 126.831746,
+   "box_length": 140.3,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 776660278",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o78594888": {
+   "lat": 37.572942,
+   "lon": 126.964612,
+   "box_length": 149.7,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 78594888",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o788436447": {
+   "lat": 37.616363,
+   "lon": 127.100842,
+   "box_length": 61.6,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 788436447",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o798288403": {
+   "lat": 37.453969,
+   "lon": 127.04936,
+   "box_length": 56.2,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 798288403",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o816380519": {
+   "lat": 37.551846,
+   "lon": 127.044112,
+   "box_length": 41.9,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 816380519",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o837752064": {
+   "lat": 37.549148,
+   "lon": 126.971405,
+   "box_length": 82.0,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 837752064",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o85960698": {
+   "lat": 37.529608,
+   "lon": 127.074637,
+   "box_length": 62.7,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 85960698",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o86198149": {
+   "lat": 37.550194,
+   "lon": 127.179026,
+   "box_length": 53.6,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 86198149",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o86198159": {
+   "lat": 37.547645,
+   "lon": 127.180004,
+   "box_length": 50.6,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 86198159",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o871551498": {
+   "lat": 37.656468,
+   "lon": 127.052749,
+   "box_length": 216.0,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 871551498",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o885797556": {
+   "lat": 37.46993,
+   "lon": 127.131318,
+   "box_length": 57.5,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 885797556",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o921527749": {
+   "lat": 37.51661,
+   "lon": 127.074706,
+   "box_length": 107.9,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 921527749",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o935208927": {
+   "lat": 37.471829,
+   "lon": 127.093984,
+   "box_length": 56.3,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 935208927",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o97537662": {
+   "lat": 37.545807,
+   "lon": 127.016738,
+   "box_length": 179.6,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 97537662",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o976911301": {
+   "lat": 37.53177,
+   "lon": 127.066891,
+   "box_length": 122.0,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 976911301",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o981596878": {
+   "lat": 37.504185,
+   "lon": 127.149759,
+   "box_length": 40.5,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 981596878",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-o99364608": {
+   "lat": 37.569982,
+   "lon": 126.951358,
+   "box_length": 573.4,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 99364608",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점을 만든 OSM 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-p3cbd00b": {
+   "lat": 37.517995,
+   "lon": 126.971152,
+   "box_length": 60.3,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 305680535",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점에서 1m 거리의 가장 가까운 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  },
+  "seo-p8b6aa90": {
+   "lat": 37.499279,
+   "lon": 126.847655,
+   "box_length": 53.5,
+   "grade": "지도 측정",
+   "source": "OpenStreetMap(2026-11-26 자료, © OpenStreetMap 기여자, ODbL) way 1513070145, 1513070146, 1513070147",
+   "method": "지하 차도(tunnel=yes)로 그려진 선의 길이를 잼. 지점에서 1m 거리의 가장 가까운 구간에서 곧게 이어진 구간만, 한 방향. 실제 구조물 연장과 다를 수 있음"
+  }
+ },
+ "not_found": {
+  "seo-o1195664116": "지도에서 잰 지하 구간이 1853m 라 지하차도 하나의 길이로 쓰지 않았어요(10~1500m 만 씀)",
+  "seo-o862460946": "지도에서 잰 지하 구간이 6812m 라 지하차도 하나의 길이로 쓰지 않았어요(10~1500m 만 씀)",
+  "seo-p8162ed1": "국토부 목록에 같은 이름이 없고, 지도에도 지점 30m 안에 지하 차도(터널) 구간이 없어요",
+  "seo-pa1e0ac2": "국토부 목록에 같은 이름이 없고, 지도에도 지점 30m 안에 지하 차도(터널) 구간이 없어요"
+ }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#EDF1F7">
+<link rel="stylesheet" href="/citizen2.css">
+<link rel="stylesheet" href="/replay.css">
+<link rel="stylesheet" href="/vendor/leaflet.css">
+<link rel="stylesheet" href="/replay_day.css">
+<title>하천 둔치 주차장 · 골든타임 AI</title>
+<style>
+.rd-off{background:#fff;border-radius:20px;padding:16px}
+.rd-off .rd-k{color:#3B4A63}
+.dk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 6px}
+.dk-c{background:#EEF3FB;border-radius:14px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.dk-c b{font-size:22px;font-weight:800;color:#0E1C3A}.dk-c span{font-size:12px;line-height:1.35;color:#3B4A63;font-weight:600}
+.dk-s{margin:4px 2px;font-size:12.5px;color:#5B6B85}
+.dk-d{margin-top:6px}.dk-d summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#2F6BEA;padding:6px 2px}
+.dk-d p,.rd-off .rd-why p{color:#3B4A63 !important;font-size:13.5px;line-height:1.6;margin:6px 2px}
+</style>
+</head>
+<body class="rp">
+<div class="rwrap">
+  <header class="rhead">
+    <a class="back" href="/">홈</a>
+    <h1>하천 둔치 주차장, 차를 옮길 시간</h1>
+    <p class="sub">지하차도에 쓰는 하천 수위 AI를 둔치와 하상 주차장에 그대로 적용한 확장 시범이에요</p>
+    <p id="dTime" class="rd-title"></p>
+  </header>
+  <section class="rd-grid">
+    <div class="rd-mapbox">
+      <div id="dmap" class="rd-map" aria-label="둔치·하상 주차장 지도"></div>
+      <div class="rd-legend"><span class="lg s0">정상</span><span class="lg s1">옮길 준비</span><span class="lg s2">차를 옮기세요</span><span class="lg s3">잠기기 시작</span><span class="lg s4">진입 자제 권고</span></div>
+    </div>
+    <div class="rd-side">
+      <div class="rd-card">
+        <span class="rd-k">주차장 목록</span>
+        <ol id="dList" class="rd-notes"><li class="empty">불러오는 중…</li></ol>
+      </div>
+      <div class="rd-off">
+        <span class="rd-k">과거 사건으로 채점한 결과 (그 해를 빼고 학습한 모델)</span>
+        <div id="dEval" class="rd-why"></div>
+      </div>
+    </div>
+  </section>
+  <p id="dNote" class="foot"></p>
+  <p class="foot">참고용 정보예요. 차량 이동 안내는 시군구 안내가 우선이에요. 주차장 위치는 전국주차장정보표준데이터, 수위는 홍수통제소 자료예요.</p>
+</div>
+<script src="/vendor/leaflet.js"></script>
+<script src="/dunchi.js"></script>
+</body>
+</html>

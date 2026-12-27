@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F3F5F8">
+<link rel="stylesheet" href="/citizen2.css">
+<link rel="stylesheet" href="/replay.css">
+<title>2025 전주 호우 재현 · 골든타임 AI</title>
+</head>
+<body class="rp rj">
+<div class="rwrap">
+  <header class="rhead">
+    <a class="back" href="/">홈</a>
+    <h1 id="headline">그날 비에 이 앱이 있었다면</h1>
+    <p id="title" class="sub"></p>
+  </header>
+
+  <div class="sum3">
+    <div><span class="k">이 앱 우회 권장</span><b id="mOurs">-</b></div>
+    <div><span class="k">하천 경보수위 도달</span><b id="mCur">-</b></div>
+    <div><span class="k">그날 최고 수위</span><b id="mFlood">-</b></div>
+  </div>
+
+  <div class="ctl" role="group" aria-label="시간 조절">
+    <button id="play" class="round navy" type="button" aria-label="재생"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="playIc" d="M7 4v16l13-8z"/></svg></button>
+    <div class="ctl-m">
+      <div class="ctl-t"><span id="now" class="now">--:--</span><span id="toFlood" class="tof"></span></div>
+      <input id="sl" type="range" min="0" max="0" value="0" aria-label="시각">
+      <div id="marks" class="marks" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <section id="card3d" class="c3d" aria-label="지하차도 3D 모습">
+    <canvas id="three" aria-label="지하차도와 비가 내리는 3D 모습"></canvas>
+    <p id="c3d" class="c3d-s"></p>
+    <p class="c3d-t">이 호우에서는 지하차도에 물이 차지 않았어요. 단면은 모식도용 값이에요(확인된 제원이 아니에요)</p>
+  </section>
+
+  <div class="cols">
+    <section class="col cur" aria-label="하천 실측">
+      <div class="col-h"><span class="who">실제 하천 수위</span><span class="how">홍수통제소 관측값</span></div>
+      <div id="cCard" class="big gray"><span id="cBig" class="b">-</span><span id="cSub" class="s"></span></div>
+      <div class="ph"><div class="ph-in"><div class="ph-h"><span>지금 방식, 수위 경보</span></div><div id="cPhone" class="ph-b">알림 없음</div></div></div>
+    </section>
+    <section class="col ours" aria-label="골든타임 AI">
+      <div class="col-h"><span class="who">골든타임 AI</span><span class="how">기상청 자료와 하천 수위로 미리 계산</span></div>
+      <div id="oCard" class="big lv-none"><span class="row"><span id="oChip" class="chip lv-chip">-</span></span><span class="line"><span id="oNum" class="n" hidden></span><span id="oBig" class="b">-</span></span><span id="oSub" class="s"></span></div>
+      <div class="timebar" id="oTime" role="img">
+        <span class="tb-q">언제까지 지나갈 수 있나요?</span><span id="oTb" class="tb-big">-</span>
+        <div class="tb-bar"><i id="oG"></i><i id="oY"></i><i id="oO"></i></div>
+        <div class="tb-lab"><span id="olG"></span><span id="olY"></span><span id="olO"></span></div>
+      </div>
+      <p id="oWhy" class="why-t"></p>
+    </section>
+  </div>
+  <p id="note" class="foot"></p>
+  <p class="foot">사고가 아닌 호우를 다시 계산한 시뮬레이션이에요. 그날 지하차도가 출동 준비 기준 수심에 닿았는지는 기록이 없어 확인하지 못했어요. 앞선 시간이 짧거나 헛경보였을 수 있어요.</p>
+</div>
+<script src="/vendor/three.min.js"></script>
+<script src="/vendor/OrbitControls.js"></script>
+<script src="/jg3d.js"></script>
+<script src="/replay_jeonju.js"></script>
+<script src="/replay3d.js"></script>
+</body>
+</html>

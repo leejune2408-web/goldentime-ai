@@ -1,0 +1,47 @@
+{
+ "made": "2026-11-24",
+ "n": 4,
+ "general": 0.843,
+ "safe": 0.207,
+ "lo": 0.496,
+ "hi": 3.125,
+ "note": "general·safe 는 내부 계산용이다. 표본이 4곳뿐이고 면적 규칙에 따라 달라져서 '일반 값의 근거'로 내세우지 않고, 화면에는 범위(lo~hi, 안전 쪽 최솟값)만 보인다. lo~hi = 면적 하한 기준 비율의 범위, safe = 면적 상한 기준 비율의 최솟값",
+ "sites": [
+  {
+   "id": "osong-gungpyeong2",
+   "name": "궁평2지하차도",
+   "real": 0.2,
+   "guide_low_area": 0.403,
+   "guide_high_area": 0.647,
+   "ratio_low_area": 0.496,
+   "ratio_high_area": 0.309
+  },
+  {
+   "id": "nat-513",
+   "name": "마송지하차도",
+   "real": 0.125,
+   "guide_low_area": 0.04,
+   "guide_high_area": 0.146,
+   "ratio_low_area": 3.125,
+   "ratio_high_area": 0.856
+  },
+  {
+   "id": "nat-570",
+   "name": "용암지하차도",
+   "real": 0.175,
+   "guide_low_area": 0.165,
+   "guide_high_area": 0.37,
+   "ratio_low_area": 1.061,
+   "ratio_high_area": 0.473
+  },
+  {
+   "id": "nat-t124",
+   "name": "학소지하차도",
+   "real": 0.057,
+   "guide_low_area": 0.091,
+   "guide_high_area": 0.275,
+   "ratio_low_area": 0.626,
+   "ratio_high_area": 0.207
+  }
+ ]
+}

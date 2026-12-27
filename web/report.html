@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#EDF1F7">
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/citizen2.css">
+<link rel="stylesheet" href="/report.css">
+<title>공개 성적표 · 골든타임 AI</title>
+</head>
+<body class="rpt">
+<div class="rwrap">
+  <header>
+    <a class="back" href="/citizen2.html">홈</a>
+    <h1>공개 성적표</h1>
+    <p id="intro" class="sub">불러오는 중…</p>
+  </header>
+  <section class="live" id="liveBox" hidden>
+    <span class="k">서버가 모으는 실제 통제와 자동 비교</span>
+    <div id="liveBody"></div>
+  </section>
+  <h2>검증 결과</h2>
+  <div id="checks"></div>
+  <h2>맞히기 어려운 경우</h2>
+  <ul id="fails" class="plain"></ul>
+  <details class="fold"><summary><span class="lt"><b>모델 설명서</b><span>무엇을 하고, 무엇을 하지 않는지</span></span></summary><div id="card" class="fold-b"></div></details>
+  <p class="foot">참고용 정보예요. 실제 통제와 안내는 지자체, 경찰, 현장 안내가 우선이에요. 정부 기관이 아니고 기상청, 홍수통제소 같은 공공 자료를 가공해 보여 줘요.</p>
+</div>
+<script src="/report.js"></script>
+</body>
+</html>

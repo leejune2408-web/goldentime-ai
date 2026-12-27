@@ -1,0 +1,11 @@
+keys.local.txt
+*.local.txt
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+*.pyc
+out/
+cache/
+work/

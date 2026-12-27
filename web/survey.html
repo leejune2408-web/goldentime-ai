@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#EDF1F7">
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/citizen2.css">
+<link rel="stylesheet" href="/report.css">
+<link rel="stylesheet" href="/survey.css">
+<title>1분 설문 · 골든타임 AI</title>
+</head>
+<body class="rpt">
+<div class="rwrap">
+  <header>
+    <a class="back" href="/citizen2.html">홈</a>
+    <h1>1분 설문</h1>
+    <p class="sub">앱을 써 보셨다면 5개만 골라 주세요. 이름과 연락처는 받지 않아요.</p>
+  </header>
+  <section id="qs" class="mc"></section>
+  <section class="mc">
+    <h3>어떤 분이세요?</h3>
+    <div class="opts" id="roleOpts"></div>
+    <h3>나이대 (선택)</h3>
+    <div class="opts" id="ageOpts"></div>
+    <h3>하고 싶은 말 (선택, 200자)</h3>
+    <textarea id="txt" class="ta" maxlength="200" placeholder="불편했던 점이나 있었으면 하는 기능"></textarea>
+    <button id="send" class="btn wide" type="button" disabled>보내기</button>
+    <p id="msg" class="note" hidden></p>
+  </section>
+  <p class="foot">자발적으로 답한 결과는 <a class="rlink" href="/status.html">운영 현황</a>에 평균으로 공개돼요(5명 이상일 때). 한 번 보내면 이 기기에서는 다시 안 물어봐요.</p>
+</div>
+<script src="/survey.js"></script>
+</body>
+</html>

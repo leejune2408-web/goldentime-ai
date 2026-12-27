@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F3F5F8">
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/citizen2.css">
+<link rel="stylesheet" href="/gov.css">
+<title>지자체 상황판 · 골든타임 AI</title>
+</head>
+<body class="gv">
+<div class="gwrap">
+  <header class="ghead">
+    <a class="back" href="/citizen2.html">시민 화면</a>
+    <div class="ghead-m">
+      <div>
+        <h1>지자체 상황판</h1>
+        <p class="sub">우리 지역 지하차도를 위험한 순서로 보여 줘요. 통제 판단은 현장 확인과 기관 기준이 우선이에요.</p>
+      </div>
+      <div class="gtool">
+        <select id="gSel" class="rt-in" aria-label="지역 고르기"></select>
+        <button id="gPrint" class="btn ghost" type="button">인쇄</button>
+      </div>
+    </div>
+    <p id="gTime" class="note"></p>
+  </header>
+
+  <section class="gsum" id="gSum" aria-live="polite" aria-label="단계별 지하차도 수"></section>
+
+  <div class="ggrid">
+    <div class="gmain">
+      <section class="card" aria-label="먼저 봐야 할 곳">
+        <div class="card-h"><h2>먼저 봐야 할 곳</h2><span id="gCnt" class="gpill" hidden></span></div>
+        <ol id="gList" class="glist"></ol>
+        <button id="gMore" class="more" type="button" hidden>더 보기</button>
+        <div id="gEmpty" class="gempty" hidden><b>지금 지켜보기 이상인 곳이 없어요</b><span>비가 오면 아래 순서로 먼저 보세요. 과거 통제 이력, 길이, 하천, 홍수위험지도로 정한 평상시 순서예요</span></div>
+        <ol id="gCalm" class="glist" hidden></ol>
+        <button id="gAll" class="more" type="button" hidden>올라간 단계가 없는 곳도 보기</button>
+      </section>
+    </div>
+
+    <aside class="gside">
+      <section class="card" id="gTopCard" hidden>
+        <div class="card-h"><h2>시군별 먼저 갈 곳</h2><span class="gpill">AI 순서</span></div>
+        <div class="gai">
+          <div class="gai-n"><span>통제된 곳의 평균 순위</span><b>상위 45%</b></div>
+          <div class="gai-n o"><span>무작위 순서</span><b>상위 56%</b></div>
+          <p>2023~2024년, 비교할 곳이 5곳 이상인 23건은 앱 45.2%, 단계만 48.6%, 무작위 55.5%예요. 전체 71건은 63.2%, 64.5%, 66.7%예요. 작을수록 위예요. 건수가 적어 참고 수준이에요. 2022년까지 학습 자료 52줄(통제 기록이 붙은 줄)로 만든 평가용 점수의 값이라, 아래 순서의 정확도를 잰 값은 아니에요.</p>
+        </div>
+        <div id="gTop" class="gtop-l"></div>
+        <button id="gTopMore" class="more" type="button" hidden>시군 모두 보기</button>
+      </section>
+
+      <section class="card" id="gCctvCard" hidden>
+        <h2>CCTV 먼저 볼 곳</h2>
+        <p class="note">비 측정만으로 확신하기 어렵거나 제원 일부가 미확인(범위)이라 시민에게 아직 소리로 알리지 않은 곳이에요.</p>
+        <ol id="gCctv" class="glist"></ol>
+      </section>
+
+      <section class="card" id="gLogCard">
+        <h2>통제 기록과 문안</h2>
+        <p class="note">목록에서 '통제 시작'이나 '해제'를 누르면 시각과 근거가 남고 재난문자, 전광판 문안 초안이 만들어져요. 서버에는 지하차도, 종류, 시각만 보내고 우리 지역 통제 습관 학습에 바로 써요.</p>
+        <ol id="gLog" class="glog"></ol>
+        <div class="gbtns"><button id="gRep" class="btn ghost" type="button">상황 보고서 만들기</button><button id="gClr" class="btn ghost" type="button">기록 지우기</button></div>
+        <div id="gDraft" class="gdraft" hidden></div>
+      </section>
+
+      <section class="card" id="gTeamCard">
+        <h2>우리 팀 알림</h2>
+        <p class="note">시청, 구청, 경찰, 민간 담당자가 각자 켜 두면 확인 요청이 생길 때 먼저 갈 곳 3곳과 역할별 할 일이 와요. 이름과 전화번호는 받지 않아요.</p>
+        <div class="g2">
+          <label class="fl">시군<select id="tSgg" class="rt-in"></select></label>
+          <label class="fl">역할<select id="tRole" class="rt-in"><option>시청</option><option>구청</option><option>경찰</option><option>민간</option></select></label>
+        </div>
+        <button id="tOn" class="btn wide" type="button">이 휴대폰으로 팀 알림 받기</button>
+        <p id="tMsg" class="note"></p>
+      </section>
+
+      <section class="card">
+        <h2>담당자 도구</h2>
+        <ul class="links flat">
+          <li><a href="/registry.html"><span class="lt"><b>도로대장 등록</b><span>펌프·유입 면적·경사·높이 등록, 입력 출처 등급 보기</span></span></a></li>
+          <li><a href="/muni.html"><span class="lt"><b>지하차도 제원 바로잡기</b><span>출동 준비 기준 수심, 펌프, 길이</span></span></a></li>
+          <li><a href="/report.html"><span class="lt"><b>공개 성적표</b><span>놓친 사례까지 공개</span></span></a></li>
+          <li><a href="/dunchi.html"><span class="lt"><b>하천 둔치 주차장</b><span>침수 예측 확장 시범</span></span></a></li>
+          <li><a href="/feed/agency.json"><span class="lt"><b>기관 연동 피드</b><span>상황실 시스템용, 1분마다 갱신</span></span></a></li>
+        </ul>
+        <p class="note">표준 피드(/feed)와 MCP(/mcp)로도 연결할 수 있어요.</p>
+      </section>
+    </aside>
+  </div>
+</div>
+<script src="/gov.js"></script>
+</body>
+</html>

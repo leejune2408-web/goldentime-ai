@@ -1,0 +1,545 @@
+[
+ {
+  "id": "osong-gungpyeong2",
+  "name": "궁평2지하차도",
+  "region": "청주시 흥덕구 오송읍",
+  "lat": 36.62191,
+  "lon": 127.34508,
+  "coord_source": "브이월드 검색",
+  "replay": "osong",
+  "geometry": {
+   "width": 18.0,
+   "box_length": 300.0,
+   "slope_in": 0.05,
+   "slope_out": 0.05,
+   "portal_depth": 7.0,
+   "clearance": 4.5,
+   "catchment_area": 15330,
+   "pump_capacity": 0.2,
+   "pump_fail_depth": 1.0,
+   "assumed": true
+  },
+  "river": {
+   "wl_code": "3011665",
+   "wl_name": "청주시(미호강교)",
+   "lat": 36.62306,
+   "lon": 127.35056,
+   "gdt": 19.643,
+   "pfh": 9.38,
+   "trigger_crest_el": 29.023,
+   "trigger_note": "현재 제방 마루 미확보 → 계획홍수위(EL.29.02) 도달을 월류로 간주 (보수적)",
+   "linked": true
+  },
+  "rain": {
+   "rf_code": "30114070",
+   "rf_name": "세종시(농정원)"
+  },
+  "group": "사고 재현 지점",
+  "geometry_api": {
+   "box_length_range": [
+    364,
+    461
+   ],
+   "clearance_range": [
+    4.5,
+    4.5
+   ],
+   "speed_limit": 70,
+   "api_fields": [
+    "box_length",
+    "clearance",
+    "speed_limit"
+   ],
+   "api_source": "브이월드 LT_L_MOCTLINK(교통링크) 2D데이터API",
+   "length_total_api": 365.0,
+   "note": "API 총연장 364m(링크 중앙값). 2023.7 사고 재현은 박스 300m 가정으로 보정했으므로 유지"
+  }
+ },
+ {
+  "id": "jeonju-andeogwon",
+  "name": "안덕원지하차도",
+  "region": "전주시 덕진구 산정동 903",
+  "group": "전주 시범지역",
+  "lat": 35.840132,
+  "lon": 127.168978,
+  "coord_source": "브이월드 검색",
+  "geometry": {
+   "width": 15.0,
+   "box_length": 64.3,
+   "slope_in": 0.06,
+   "slope_out": 0.06,
+   "portal_depth": 6.5,
+   "clearance": 4.4,
+   "catchment_area": 6000,
+   "pump_capacity": 0.3,
+   "pump_fail_depth": 1.0,
+   "assumed": true
+  },
+  "rain": {
+   "rf_code": "33014120",
+   "rf_name": "완주군(용진초교)",
+   "km": 1.99
+  },
+  "river": {
+   "wl_code": "3301637",
+   "wl_name": "전주시(안덕교)",
+   "km": 0.2,
+   "gdt": 45.133,
+   "pfh": 3.07,
+   "linked": true,
+   "trigger_crest_el": 48.203,
+   "trigger_note": "하천 인접(0.2km) — 계획홍수위 도달을 월류로 간주 (보수적)"
+  },
+  "geometry_api": {
+   "box_length_range": [
+    280,
+    281
+   ],
+   "clearance_range": [
+    4.4,
+    4.5
+   ],
+   "speed_limit": 60,
+   "api_fields": [
+    "length_total_api",
+    "clearance",
+    "speed_limit"
+   ],
+   "api_source": "브이월드 LT_L_MOCTLINK(교통링크) 2D데이터API",
+   "length_total_api": 281.0
+  }
+ },
+ {
+  "id": "jeonju-sinmi",
+  "name": "신미지하차도",
+  "region": "전주시 덕진구 전미동2가 1442-3",
+  "group": "전주 시범지역",
+  "lat": 35.893753,
+  "lon": 127.101584,
+  "coord_source": "브이월드 검색",
+  "geometry": {
+   "width": 15.0,
+   "box_length": 418.8,
+   "slope_in": 0.06,
+   "slope_out": 0.06,
+   "portal_depth": 6.5,
+   "clearance": 3.5,
+   "catchment_area": 6000,
+   "pump_capacity": 0.3,
+   "pump_fail_depth": 1.0,
+   "assumed": true
+  },
+  "rain": {
+   "rf_code": "33014100",
+   "rf_name": "전주시(미산교)",
+   "km": 1.63
+  },
+  "river": {
+   "wl_code": "3301645",
+   "wl_name": "완주군(하리교)",
+   "km": 0.46,
+   "gdt": 7.827,
+   "pfh": 4.87,
+   "linked": true,
+   "trigger_crest_el": 12.697,
+   "trigger_note": "하천 인접(0.5km) — 계획홍수위 도달을 월류로 간주 (보수적)"
+  },
+  "geometry_api": {
+   "box_length_range": [
+    635,
+    636
+   ],
+   "clearance_range": [
+    3.5,
+    4.8
+   ],
+   "speed_limit": 80,
+   "api_fields": [
+    "length_total_api",
+    "clearance",
+    "speed_limit"
+   ],
+   "api_source": "브이월드 LT_L_MOCTLINK(교통링크) 2D데이터API",
+   "length_total_api": 635.5
+  }
+ },
+ {
+  "id": "jeonju-worldcup",
+  "name": "월드컵지하차도",
+  "region": "전주시 덕진구 반월동 726-5",
+  "group": "전주 시범지역",
+  "lat": 35.873447,
+  "lon": 127.062857,
+  "coord_source": "브이월드 검색",
+  "geometry": {
+   "width": 15.0,
+   "box_length": 55.3,
+   "slope_in": 0.06,
+   "slope_out": 0.06,
+   "portal_depth": 6.5,
+   "clearance": 4.5,
+   "catchment_area": 6000,
+   "pump_capacity": 0.3,
+   "pump_fail_depth": 1.0,
+   "assumed": true
+  },
+  "rain": {
+   "rf_code": "33014100",
+   "rf_name": "전주시(미산교)",
+   "km": 3.19,
+   "note": "대천(33014060)은 2018~2025 자료 없음 → 교체"
+  },
+  "river": {
+   "wl_code": "3301673",
+   "wl_name": "전주시(파철다리)",
+   "km": 0.78,
+   "gdt": 8.988,
+   "pfh": 5.26,
+   "linked": true,
+   "trigger_crest_el": 14.248,
+   "trigger_note": "하천 인접(0.8km) — 계획홍수위 도달을 월류로 간주 (보수적)"
+  },
+  "geometry_api": {
+   "box_length_range": [
+    265,
+    272
+   ],
+   "clearance_range": [
+    4.5,
+    4.5
+   ],
+   "speed_limit": 70,
+   "api_fields": [
+    "length_total_api",
+    "clearance",
+    "speed_limit"
+   ],
+   "api_source": "브이월드 LT_L_MOCTLINK(교통링크) 2D데이터API",
+   "length_total_api": 272.0
+  }
+ },
+ {
+  "id": "jeonju-gwangjang27",
+  "name": "27호광장지하차도",
+  "region": "전주시 완산구 서신동 884-1",
+  "group": "전주 시범지역",
+  "lat": 35.833337,
+  "lon": 127.124534,
+  "coord_source": "브이월드 검색",
+  "geometry": {
+   "width": 15.0,
+   "box_length": 52.7,
+   "slope_in": 0.06,
+   "slope_out": 0.06,
+   "portal_depth": 6.31,
+   "clearance": 2.7,
+   "catchment_area": 6000,
+   "pump_capacity": 0.3,
+   "pump_fail_depth": 1.0,
+   "assumed": true
+  },
+  "rain": {
+   "rf_code": "33014120",
+   "rf_name": "완주군(용진초교)",
+   "km": 5.3
+  },
+  "river": {
+   "wl_code": "3301655",
+   "wl_name": "전주시(서곡교)",
+   "km": 1.74,
+   "gdt": 17.248,
+   "pfh": 4.7,
+   "linked": false,
+   "trigger_crest_el": 21.948,
+   "trigger_note": "하천과 1.7km 떨어져 상류 트리거 미적용 — 강우·수심 예측으로 판단"
+  },
+  "geometry_api": {
+   "box_length_range": [
+    262,
+    271
+   ],
+   "clearance_range": [
+    2.7,
+    4.5
+   ],
+   "speed_limit": 40,
+   "api_fields": [
+    "length_total_api",
+    "clearance",
+    "speed_limit"
+   ],
+   "api_source": "브이월드 LT_L_MOCTLINK(교통링크) 2D데이터API",
+   "length_total_api": 263.0
+  }
+ },
+ {
+  "id": "jeonju-jeonmi",
+  "name": "전미지하차도",
+  "region": "전주시 덕진구 전미동1가 208-12",
+  "group": "전주 시범지역",
+  "lat": 35.899871,
+  "lon": 127.12508,
+  "coord_source": "브이월드 검색",
+  "geometry": {
+   "width": 15.0,
+   "box_length": 258.3,
+   "slope_in": 0.06,
+   "slope_out": 0.06,
+   "portal_depth": 6.5,
+   "clearance": 4.8,
+   "catchment_area": 6000,
+   "pump_capacity": 0.3,
+   "pump_fail_depth": 1.0,
+   "assumed": true
+  },
+  "rain": {
+   "rf_code": "33014100",
+   "rf_name": "전주시(미산교)",
+   "km": 3.36
+  },
+  "river": {
+   "wl_code": "3301645",
+   "wl_name": "완주군(하리교)",
+   "km": 2.37,
+   "gdt": 7.827,
+   "pfh": 4.87,
+   "linked": false,
+   "trigger_crest_el": 12.697,
+   "trigger_note": "하천과 2.4km 떨어져 상류 트리거 미적용 — 강우·수심 예측으로 판단"
+  },
+  "geometry_api": {
+   "box_length_range": [
+    475,
+    475
+   ],
+   "clearance_range": [
+    4.8,
+    4.8
+   ],
+   "speed_limit": 80,
+   "api_fields": [
+    "length_total_api",
+    "clearance",
+    "speed_limit"
+   ],
+   "api_source": "브이월드 LT_L_MOCTLINK(교통링크) 2D데이터API",
+   "length_total_api": 475.0
+  }
+ },
+ {
+  "id": "jeonju-daehakro",
+  "name": "대학로지하차도",
+  "region": "전주시 덕진구 금암동 660-11",
+  "group": "전주 시범지역",
+  "lat": 35.846656,
+  "lon": 127.137265,
+  "coord_source": "브이월드 검색",
+  "geometry": {
+   "width": 15.0,
+   "box_length": 53.3,
+   "slope_in": 0.06,
+   "slope_out": 0.06,
+   "portal_depth": 6.38,
+   "clearance": 4.5,
+   "catchment_area": 6000,
+   "pump_capacity": 0.3,
+   "pump_fail_depth": 1.0,
+   "assumed": true
+  },
+  "rain": {
+   "rf_code": "33014120",
+   "rf_name": "완주군(용진초교)",
+   "km": 3.64
+  },
+  "river": {
+   "wl_code": "3301637",
+   "wl_name": "전주시(안덕교)",
+   "km": 2.79,
+   "gdt": 45.133,
+   "pfh": 3.07,
+   "linked": false,
+   "trigger_crest_el": 48.203,
+   "trigger_note": "하천과 2.8km 떨어져 상류 트리거 미적용 — 강우·수심 예측으로 판단"
+  },
+  "geometry_api": {
+   "box_length_range": [
+    266,
+    266
+   ],
+   "clearance_range": [
+    4.5,
+    4.5
+   ],
+   "speed_limit": 50,
+   "api_fields": [
+    "length_total_api",
+    "clearance",
+    "speed_limit"
+   ],
+   "api_source": "브이월드 LT_L_MOCTLINK(교통링크) 2D데이터API",
+   "length_total_api": 266.0
+  }
+ },
+ {
+  "id": "jeonju-hyeoksin",
+  "name": "혁신지하차도",
+  "region": "완주군 이서면 갈산리 475-9",
+  "group": "전주 시범지역",
+  "lat": 35.834422,
+  "lon": 127.038733,
+  "coord_source": "브이월드 검색",
+  "geometry": {
+   "width": 15.0,
+   "box_length": 8.7,
+   "slope_in": 0.06,
+   "slope_out": 0.06,
+   "portal_depth": 1.03,
+   "clearance": 4.5,
+   "catchment_area": 6000,
+   "pump_capacity": 0.3,
+   "pump_fail_depth": 1.0,
+   "assumed": true
+  },
+  "rain": {
+   "rf_code": "33024020",
+   "rf_name": "김제시(금구초교)",
+   "km": 7.08
+  },
+  "river": {
+   "wl_code": "3301673",
+   "wl_name": "전주시(파철다리)",
+   "km": 4.29,
+   "gdt": 8.988,
+   "pfh": 5.26,
+   "linked": false,
+   "trigger_crest_el": 14.248,
+   "trigger_note": "하천과 4.3km 떨어져 상류 트리거 미적용 — 강우·수심 예측으로 판단"
+  },
+  "geometry_api": {
+   "box_length_range": [
+    43,
+    43
+   ],
+   "clearance_range": [
+    4.5,
+    4.5
+   ],
+   "speed_limit": 60,
+   "api_fields": [
+    "length_total_api",
+    "clearance",
+    "speed_limit"
+   ],
+   "api_source": "브이월드 LT_L_MOCTLINK(교통링크) 2D데이터API",
+   "length_total_api": 43.0
+  }
+ },
+ {
+  "id": "jeonju-ujangchun1",
+  "name": "우장춘1지하차도",
+  "region": "전주시 덕진구 중동 728-1",
+  "group": "전주 시범지역",
+  "lat": 35.829663,
+  "lon": 127.050737,
+  "coord_source": "브이월드 검색",
+  "geometry": {
+   "width": 15.0,
+   "box_length": 80.0,
+   "slope_in": 0.06,
+   "slope_out": 0.06,
+   "portal_depth": 6.5,
+   "clearance": 4.5,
+   "catchment_area": 6000,
+   "pump_capacity": 0.3,
+   "pump_fail_depth": 1.0,
+   "assumed": true
+  },
+  "rain": {
+   "rf_code": "33014100",
+   "rf_name": "전주시(미산교)",
+   "km": 6.95
+  },
+  "river": {
+   "wl_code": "3301673",
+   "wl_name": "전주시(파철다리)",
+   "km": 4.3,
+   "gdt": 8.988,
+   "pfh": 5.26,
+   "linked": false,
+   "trigger_crest_el": 14.248,
+   "trigger_note": "하천과 4.3km 떨어져 상류 트리거 미적용 — 강우·수심 예측으로 판단"
+  }
+ },
+ {
+  "id": "jeonju-ujangchun3",
+  "name": "우장춘3지하차도",
+  "region": "완주군 이서면 갈산리 595-2",
+  "group": "전주 시범지역",
+  "lat": 35.831554,
+  "lon": 127.03677,
+  "coord_source": "브이월드 검색",
+  "geometry": {
+   "width": 15.0,
+   "box_length": 80.0,
+   "slope_in": 0.06,
+   "slope_out": 0.06,
+   "portal_depth": 6.5,
+   "clearance": 4.5,
+   "catchment_area": 6000,
+   "pump_capacity": 0.3,
+   "pump_fail_depth": 1.0,
+   "assumed": true
+  },
+  "rain": {
+   "rf_code": "33024020",
+   "rf_name": "김제시(금구초교)",
+   "km": 6.72
+  },
+  "river": {
+   "wl_code": "3301673",
+   "wl_name": "전주시(파철다리)",
+   "km": 4.65,
+   "gdt": 8.988,
+   "pfh": 5.26,
+   "linked": false,
+   "trigger_crest_el": 14.248,
+   "trigger_note": "하천과 4.7km 떨어져 상류 트리거 미적용 — 강우·수심 예측으로 판단"
+  }
+ },
+ {
+  "id": "jeonju-ujangchun2",
+  "name": "우장춘2지하차도",
+  "region": "완주군 이서면 금평리 797",
+  "group": "전주 시범지역",
+  "lat": 35.831263,
+  "lon": 127.037481,
+  "coord_source": "브이월드 검색",
+  "geometry": {
+   "width": 15.0,
+   "box_length": 80.0,
+   "slope_in": 0.06,
+   "slope_out": 0.06,
+   "portal_depth": 6.5,
+   "clearance": 4.5,
+   "catchment_area": 6000,
+   "pump_capacity": 0.3,
+   "pump_fail_depth": 1.0,
+   "assumed": true
+  },
+  "rain": {
+   "rf_code": "33024020",
+   "rf_name": "김제시(금구초교)",
+   "km": 6.71
+  },
+  "river": {
+   "wl_code": "3301673",
+   "wl_name": "전주시(파철다리)",
+   "km": 4.65,
+   "gdt": 8.988,
+   "pfh": 5.26,
+   "linked": false,
+   "trigger_crest_el": 14.248,
+   "trigger_note": "하천과 4.7km 떨어져 상류 트리거 미적용 — 강우·수심 예측으로 판단"
+  }
+ }
+]

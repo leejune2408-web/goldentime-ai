@@ -1,0 +1,22 @@
+# keys.local.txt 로 복사해 쓰려는 키만 채우세요. keys.local.txt 는 저장소에 올리지 마세요.
+# 한강홍수통제소
+HRFCO_KEY=
+# 기상청 API허브
+KMA_APIHUB_KEY=
+# 공공데이터포털
+DATA_GO_KR_KEY=
+# 브이월드
+VWORLD_KEY=
+# 국가교통정보센터
+ITS_KEY=
+# 재난안전데이터공유플랫폼 지하차도 현황
+SAFETY_KEY=
+# 재난안전데이터공유플랫폼 긴급재난문자
+SAFETY_SMS_KEY=
+# 서울 열린데이터광장
+SEOUL_DATA_KEY=
+# 네이버클라우드 지도
+NCP_MAPS_ID_KEY=
+NCP_MAPS_SECRET_KEY=
+# TMAP(선택)
+TMAP_APP_KEY=

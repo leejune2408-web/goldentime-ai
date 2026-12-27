@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F3F5F8">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/citizen2.css">
+<title>지하차도 침수 골든타임 AI</title>
+</head>
+<body>
+<div id="offline" class="banner" hidden>인터넷이 끊겨 마지막으로 받은 자료를 보여드려요</div>
+
+<!-- ============ 홈 ============ -->
+<section id="v-home" class="view" data-view="home" aria-label="홈">
+  <div class="wrap">
+    <header class="top">
+      <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#12305F"/><path d="M5 12h22" stroke="#9DB8E6" stroke-width="2.2" stroke-linecap="round"/><path d="M8 12v12M24 12v12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M8 21.5c2.7-1.6 5.3 1.6 8 0s5.3 1.6 8 0V24H8z" fill="#4C9BFF"/></svg><span class="brand-t"><b>골든타임 AI</b><i>지하차도 침수를 미리 알려 드려요</i></span></div>
+      <a class="gov-link" href="/gov.html" aria-label="지자체 담당자용 상황판">담당자용</a>
+      <button id="btnBellTop" class="round" type="button" aria-label="내가 지켜보는 지하차도"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="bellDot" class="dot-badge" hidden></span></button>
+    </header>
+
+    <div class="place-row">
+      <span class="place"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span id="placeName">전국</span></span>
+      <span id="greet" class="greet">지하차도 상황</span>
+    </div>
+
+    <button id="hero" class="hero lv-none" type="button" aria-live="polite">
+      <span class="hero-pic" aria-hidden="true"><img id="heroImg" src="/hero_0.webp" alt="" width="900" height="495" decoding="async"></span>
+      <span class="hero-body">
+        <span class="hero-row"><span id="heroLabel" class="hero-label">확인 중</span><span id="heroChip" class="chip lv-chip">확인 중</span></span>
+        <span class="hero-big"><span id="heroNum" class="num" hidden></span><span id="heroTxt" class="txt">불러오는 중</span></span>
+        <span id="heroName" class="hero-name"></span>
+        <span id="heroSub" class="hero-sub"></span>
+        <span id="heroBar" class="hero-bar" hidden><span class="hb-seg"><i class="q0"></i><i class="q1"></i><i class="q2"></i><i class="q3"></i><i class="q4"></i></span><span id="heroBarT" class="hb-t"></span></span>
+        <span id="heroGo" class="hero-go">자세히 보기</span>
+      </span>
+    </button>
+
+    <section class="ladder-box" aria-label="단계 안내">
+      <ol id="ladder" class="ladder">
+        <li class="q0"><i></i><b>괜찮아요</b><span>평소와 같아요</span></li>
+        <li class="q1"><i></i><b>비 조심</b><span>비가 와요</span></li>
+        <li class="q2"><i></i><b>다른 길 추천</b><span>물이 찰 수 있어요</span></li>
+        <li class="q3"><i></i><b>돌아가세요</b><span>곧 통제돼요</span></li>
+        <li class="q4"><i></i><b>들어가지 마세요</b><span>위험해요</span></li>
+      </ol>
+      <button type="button" class="ladder-more">단계 뜻 자세히</button>
+    </section>
+
+    <div id="summary" class="card" hidden>
+      <div class="card-h"><span class="card-t">지금 이 근처</span><button type="button" class="rd-link" data-go="map">비구름 지도</button></div>
+      <div class="stats3">
+        <div><span class="k">1시간 비</span><span class="v"><b id="stRain">-</b><u>mm</u></span></div>
+        <div><span class="k">레이더 비구름</span><span class="v"><b id="stEta">-</b><u id="stEtaU"></u></span></div>
+        <div><span class="k" id="stRiverK">하천</span><span class="v"><b id="stRiver">-</b><u id="stRiverU"></u></span></div>
+      </div>
+    </div>
+
+    <section class="sec" aria-label="지금 주의할 곳">
+      <div class="sec-h"><span class="sec-t" id="alertT">지금 주의할 곳</span><span id="alertN" class="sec-m"></span></div>
+      <ul id="alertList" class="list"></ul>
+      <div id="alertEmpty" class="calm" hidden><span class="calm-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span><b>지금은 모두 괜찮아요</b><i>비가 오기 시작하면 위험한 곳부터 여기에 보여 드려요</i></span></div>
+    </section>
+
+    <div class="quick" role="group" aria-label="바로 가기">
+      <button type="button" data-go="map"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3Z"/><path d="M9 3v15M15 6v15"/></svg></span><span class="ql">지도</span></button>
+      <button type="button" data-go="route"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg></span><span class="ql">우회 길찾기</span></button>
+      <a href="/drive.html" aria-label="운전 모드와 노선 감시"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5.5A2 2 0 0 1 9.4 10h5.2a2 2 0 0 1 1.9 1.5L18 17"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><path d="M4 7h4M16 7h4M12 3v3"/></svg></span><span class="ql">운전 모드</span></a>
+      <button type="button" id="btnLoc"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></span><span class="ql">내 위치</span></button>
+      <button type="button" id="btnNotify"><span class="qi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="ql" id="notifyLbl">알림 켜기</span></button>
+    </div>
+    <p id="locNote" class="note" hidden></p>
+
+    <div id="nudge" class="nudge" hidden>
+      <span class="ng-t">비 오는 날 먼저 알려드릴까요?</span>
+      <span class="ng-s">자주 지나는 지하차도에 종을 켜 두면 위험해질 때 알림이 와요. 앱을 닫아도 와요.</span>
+      <span class="ng-b"><button id="ngOn" class="btn" type="button">알림 켜기</button><button id="ngX" class="ng-x" type="button">다음에</button></span>
+    </div>
+
+    <section class="sec" aria-label="지난 폭우로 확인하기">
+      <div class="sec-h"><span class="sec-t">지난 폭우로 확인하기</span></div>
+      <div class="tiles">
+        <a class="tile dark" href="/replay.html" data-replay="osong" aria-label="2023 오송 지하차도 사고 재현"><span class="tl">2023 오송 궁평2</span><span class="tb">167<small>분 전</small></span><span class="ts">사고 전에 진입 자제 권고</span></a>
+        <a class="tile" href="/replay_day.html" data-replay="day" aria-label="2026년 7월 실제 폭우 날 다시 보기"><span class="tl">2026년 7월 폭우</span><span class="tb">688<small>곳</small></span><span class="ts">10분 단위로 다시 보기</span></a>
+        <a class="tile scn" href="/scenario.html" aria-label="만약 이런 일이 생기면, 시나리오 보기"><span class="tl">만약 ~라면</span><span class="tb tb-s">시나리오</span><span class="ts">펌프 정지, 제방 붕괴, 극한 호우</span></a>
+      </div>
+    </section>
+
+    <section class="sec" aria-label="지하차도 찾기">
+      <div class="sec-h"><span class="sec-t">지하차도 찾기</span><span id="listCount" class="sec-m"></span></div>
+      <div class="search">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="이름이나 동네" autocomplete="off" aria-label="지하차도 또는 동네 이름 검색">
+      </div>
+      <div id="chips" class="chips" role="group" aria-label="지역 고르기"></div>
+      <ul id="list" class="list"></ul>
+      <button id="more" class="more" type="button" hidden>더 보기</button>
+    </section>
+    <p id="fresh" class="fresh">자료를 불러오는 중</p>
+    <p class="foot">참고용 정보예요. 현장 차단시설과 안내를 먼저 따르세요. <a id="fbLink" class="rlink" href="#/info">의견 남기기</a></p>
+  </div>
+</section>
+
+<!-- ============ 상세 ============ -->
+<section id="v-detail" class="view dark" data-view="detail" aria-label="지하차도 상세" hidden>
+  <div class="d-art" role="img" id="dArtLabel"><img id="dImg" src="/hero_0.webp" alt="" width="900" height="495" decoding="async"></div>
+  <div class="d-bar"><button id="dBack" class="round" type="button" aria-label="뒤로"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button id="dShare" class="round" type="button" aria-label="공유"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></div>
+  <div class="sheet">
+    <div class="sheet-h">
+      <div><h1 id="dName">-</h1><span id="dArea" class="sub">-</span></div>
+      <button id="dBell" class="round" type="button" aria-pressed="false" aria-label="이 지하차도 지켜보기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+    </div>
+    <div id="dStat" class="dstat lv-none"><div class="tags"><span id="dLevel" class="chip lv-chip">-</span><span id="dMin" class="chip gray-chip" hidden></span></div><b id="dHead" class="dhead">-</b><span id="dSub" class="dsub"></span></div>
+
+    <div class="timebar" id="dTime" role="img">
+      <span class="tb-q">언제까지 지나갈 수 있나요?</span>
+      <span id="dTimeBig" class="tb-big">-</span>
+      <div class="tb-bar"><i id="tbG"></i><i id="tbY"></i><i id="tbO"></i><b id="tbDot"></b></div>
+      <div class="tb-lab"><span id="tlG"></span><span id="tlY"></span><span id="tlO"></span></div>
+    </div>
+
+    <button class="cta warn" id="dCta2" type="button" hidden>
+      <span><b>이 지하차도 빼고 길 찾기</b><i>도착지만 넣으면 돼요</i></span>
+    </button>
+
+    <div class="f3d" id="f3d">
+      <span class="card-t">앞으로 물이 얼마나 찰까요</span>
+      <div class="f3d-cv"><canvas id="d3" aria-label="지하차도에 물이 차는 모습(3D 모식도)"></canvas><span id="d3Msg" class="f3d-msg">3D 불러오는 중</span><span id="d3Rain" class="f3d-rain" hidden></span></div>
+      <div class="f3d-btns" role="group" aria-label="시간 고르기">
+        <button type="button" data-h="0" aria-pressed="true">지금</button><button type="button" data-h="10">10분</button><button type="button" data-h="30">30분</button><button type="button" data-h="60">1시간</button><button type="button" data-h="120">2시간</button>
+      </div>
+      <div id="dEst" class="est" hidden><span class="est-tag">만약</span><b id="dEstBig">-</b><p class="est-warn">만약의 계산이에요. 예보가 아니에요. 실제 침수 시각과 맞는지 검증하지 않았어요.</p><p id="dEstNote">-</p></div>
+      <p id="d3Cap" class="f3d-cap">-</p>
+      <p id="dShape" class="note" hidden></p>
+      <details class="dfold" id="dInFold"><summary>계산에 쓴 값 보기</summary>
+      <div id="dInputs" class="ginp" hidden></div>
+      <p class="note">기상청 자료와 하천 수위로 계산한 참고용 예상이에요. 크기와 배수 능력은 값마다 출처 등급(공식, 등록, 법정 상한 안전값, 미확인(범위))이 있어요. <button type="button" class="lnk" data-trust="1">정확도 보기</button></p>
+      </details>
+    </div>
+
+    <div class="stats4">
+      <div><span class="sv" id="dsRain">-</span><span class="sk">1시간 비</span></div>
+      <div><span class="sv" id="dsEta">-</span><span class="sk">레이더 비구름</span></div>
+      <div><span class="sv" id="dsRiver">-</span><span class="sk" id="dsRiverK">하천 수위</span></div>
+      <div><span class="sv" id="dsAt">-</span><span class="sk">출동 준비</span></div>
+    </div>
+
+    <div class="why">
+      <span class="card-t">왜 이렇게 판단했나요</span>
+      <p id="dWhy">-</p>
+      <div id="dSplit" class="split" hidden>
+        <div class="split-b in"><b id="dInT">비로 차는 위험(내수)</b><span id="dInB" class="split-k"></span><ul id="dInL"></ul></div>
+        <div class="split-b out"><b id="dOutT">하천에서 넘치는 위험(외수)</b><span id="dOutB" class="split-k"></span><ul id="dOutL"></ul></div>
+      </div>
+      <p id="dSplitO" class="note" hidden></p>
+      <details class="dfold"><summary>근거 자세히</summary>
+      <p id="dTrust" class="trust"></p>
+      <p id="dNote" class="note"></p>
+      </details>
+    </div>
+    <div class="why bufc" id="dBufC" hidden>
+      <span class="card-t">주변 하천과 제방</span>
+      <div id="dBufMap" class="buf-map" role="img" aria-label="지하차도 주변 하천과 제방 지도"></div>
+      <div class="buf-leg"><span><i class="lg-r"></i>하천 경계</span><span><i class="lg-l"></i>제방</span><span><i class="lg-c"></i>반경</span></div>
+      <p id="dBufRisk" class="buf-risk">-</p>
+      <details class="dfold"><summary>지도 설명</summary><p id="dBufTxt" class="note"></p></details>
+    </div>
+    <a class="scn-go" id="dScn" href="/scenario.html"><b>만약 ~라면 보기</b><i>시나리오(예보 아님). 제방 붕괴, 펌프 정지, 극한 호우</i></a>
+    <div class="why net" id="dNet">
+      <span class="card-t">현장 소식</span>
+      <p id="dNetTxt" class="note">-</p>
+      <span class="net-q">지금 상황을 알려 주세요. 이름과 위치는 보내지 않아요</span>
+      <div class="rep-btns" role="group" aria-label="현장 상황 제보">
+        <button type="button" class="rep" data-k="water">물이 고였어요</button>
+        <button type="button" class="rep" data-k="drain">배수가 안 돼요</button>
+        <button type="button" class="rep" data-k="closed">통제 중이에요</button>
+        <button type="button" class="rep ok" data-k="ok">지나왔는데 괜찮아요</button>
+      </div>
+      <p id="dRepMsg" class="note" hidden></p>
+    </div>
+    <button class="cta" id="dCta" type="button">
+      <span><b>우회 길찾기</b><i>위험한 지하차도를 빼고 길을 찾아요</i></span>
+    </button>
+    <p class="foot">참고용 정보예요. 현장 안내와 통제를 먼저 따르세요.</p>
+  </div>
+</section>
+
+<!-- ============ 지도 ============ -->
+<section id="v-map" class="view" data-view="map" aria-label="주변 지도" hidden>
+  <div id="map" class="map"></div>
+  <div id="mapMsg" class="map-msg" hidden>지도를 불러오지 못했어요. 홈의 목록으로 확인해 주세요.</div>
+  <div class="m-top"><button class="round" type="button" data-go="home" aria-label="뒤로"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span class="m-title">주변 지하차도</span><button id="mLoc" class="round" type="button" aria-label="내 위치로 이동"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
+  <div class="rd" id="rd">
+    <button id="rdBtn" class="rd-btn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 0 1 0 9Z"/></svg><span>비구름</span></button>
+    <div id="rdBar" class="rd-bar" hidden>
+      <div class="rd-row"><button id="rdPlay" class="rd-play" type="button" aria-label="일시정지"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="rdPlayIc" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><span id="rdTime" class="rd-time">-</span><span id="rdNote" class="rd-note"></span></div>
+      <div class="rd-ticks" id="rdTicks" aria-hidden="true"></div>
+      <div class="rd-leg"><i></i><span>약한 비</span><span>5</span><span>10</span><span>20</span><span>30mm/h 넘게</span></div>
+      <span class="rd-src">기상청 레이더, 지난 1시간, 10분마다 갱신</span>
+    </div>
+  </div>
+  <div id="mCard" class="m-card" hidden>
+    <div class="m-info">
+      <div class="tags"><span id="mLevel" class="chip lv-chip">-</span><span id="mDist" class="chip gray-chip" hidden></span></div>
+      <span id="mName" class="m-name">-</span>
+      <span id="mSub" class="m-sub">-</span>
+    </div>
+    <div class="timebar small" id="mTime">
+      <span class="tb-q">언제까지 지나갈 수 있나요?</span>
+      <span id="mTimeBig" class="tb-big">-</span>
+      <div class="tb-bar"><i id="mG"></i><i id="mY"></i><i id="mO"></i><b id="mDot"></b></div>
+      <div class="tb-lab"><span id="mlG"></span><span id="mlY"></span><span id="mlO"></span></div>
+    </div>
+    <button id="mOpen" class="btn" type="button">자세히 보기</button>
+  </div>
+</section>
+
+<!-- ============ 우회 길찾기 ============ -->
+<section id="v-route" class="view" data-view="route" aria-label="우회 길찾기" hidden>
+  <div class="wrap">
+    <div class="rt-head"><button class="round" type="button" data-go="home" aria-label="뒤로"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><h1 class="h1 rt-h1">우회 길찾기</h1></div>
+    <p id="rtAvoid" class="rt-avoid" hidden></p>
+    <p class="note">지금 위험하거나 곧 위험해질 지하차도를 빼고 길을 찾아요.</p>
+    <div class="card rt-form">
+      <label class="rt-l" for="rtFrom">출발</label>
+      <div class="rt-row"><input id="rtFrom" class="rt-in" type="search" placeholder="장소나 주소" autocomplete="off"><button id="rtHere" class="rt-mini" type="button">내 위치</button></div>
+      <ul id="rtFromList" class="rt-sug" hidden></ul>
+      <label class="rt-l" for="rtTo">도착</label>
+      <div class="rt-row"><input id="rtTo" class="rt-in" type="search" placeholder="장소나 주소" autocomplete="off"></div>
+      <ul id="rtToList" class="rt-sug" hidden></ul>
+      <button id="rtGo" class="btn wide" type="button" disabled>길 찾기</button>
+      <p id="rtMsg" class="note" hidden></p>
+    </div>
+    <div id="rtRes" class="card rt-res" hidden>
+      <div id="rtSum" class="rt-sum"><b id="rtSumT"></b><span id="rtSumS"></span></div>
+      <div id="rtMap" class="rt-map" role="img" aria-label="경로 지도"></div>
+      <div class="rt-leg"><span><i class="lg safe"></i>추천 길</span><span><i class="lg fast"></i>가장 빠른 길</span><span><i class="lg bad"></i>위험 지하차도</span></div>
+      <span id="rtHitsT" class="card-t" hidden>이 길이 지나는 위험 지하차도</span>
+      <ul id="rtHits" class="list"></ul>
+    </div>
+    <p class="foot">길 안내는 참고용이에요. 현장 통제와 안내가 우선이에요. 길 정보 네이버 지도, 장소 검색 브이월드</p>
+  </div>
+</section>
+
+<!-- ============ 알림 ============ -->
+<section id="v-bell" class="view" data-view="bell" aria-label="내가 지켜보는 곳" hidden>
+  <div class="wrap">
+    <h1 class="h1">지켜보는 곳</h1>
+    <div class="card"><button id="btnNotify2" class="btn wide" type="button">알림 켜기</button><p id="notifyNote" class="note">알림을 켜면 지켜보는 곳의 단계가 올라갈 때 알려드려요.</p></div>
+    <ul id="favList" class="list"></ul>
+    <p id="favEmpty" class="empty">아직 지켜보는 지하차도가 없어요. 지하차도 화면에서 종을 누르면 여기에 모여요.</p>
+  </div>
+</section>
+
+<!-- ============ 안내 ============ -->
+<section id="v-info" class="view" data-view="info" aria-label="안내" hidden>
+  <div class="wrap">
+    <h1 class="h1">안내</h1>
+
+    <section class="sec" aria-label="모든 기능">
+      <div class="sec-h"><span class="sec-t">모든 기능</span></div>
+      <ul class="links">
+        <li><a href="/drive.html"><span class="lt"><b>운전 모드와 노선 감시</b><span>앞쪽 위험 지하차도를 소리로 알려요</span></span></a></li>
+        <li><a href="/replay.html" data-replay="osong"><span class="lt"><b>2023 오송 사고 재현</b><span>그날 기록으로 다시 계산했어요</span></span></a></li>
+        <li><a href="/replay_day.html" data-replay="day"><span class="lt"><b>2026년 7월 폭우 날 다시 보기</b><span>지하차도 688곳, 정부 경보와 나란히</span></span></a></li>
+        <li><a href="/replay_jeonju.html" data-replay="jeonju"><span class="lt"><b>2025 전주 호우 재현</b><span>가상 시나리오</span></span></a></li>
+        <li><a href="/dunchi.html"><span class="lt"><b>하천 둔치 주차장</b><span>차를 옮길 시간을 알려요</span></span></a></li>
+        <li><a href="/gov.html"><span class="lt"><b>지자체 상황판</b><span>어디부터 막을지 순서대로</span></span></a></li>
+        <li><a href="/muni.html"><span class="lt"><b>지하차도 제원 바로잡기</b><span>담당자가 펌프·길이를 고쳐요</span></span></a></li>
+        <li><a href="/report.html"><span class="lt"><b>공개 성적표</b><span>놓친 것까지 적었어요</span></span></a></li>
+        <li><a href="/status.html"><span class="lt"><b>운영 현황</b><span>서버 가동률과 이용 기록</span></span></a></li>
+      </ul>
+    </section>
+
+    <details class="fold" id="guide">
+      <summary><span class="lt"><b>사용법과 정확도</b><span>어떻게 쓰는지, 왜 믿을 수 있는지</span></span></summary>
+      <div class="fold-b">
+        <h3>이렇게 쓰세요</h3>
+        <ol class="steps">
+          <li>홈 맨 위에서 가까운 지하차도의 단계와 남은 시간을 봐요.</li>
+          <li>자주 지나는 곳은 지하차도 화면에서 종을 눌러 두세요. 알림을 켜면 위험해질 때 알려드려요.</li>
+          <li>위험하면 '우회 길찾기'로 그 지하차도를 빼고 가요.</li>
+          <li>물이 고였거나 통제 중이면 지하차도 화면에서 알려 주세요. 두 사람 넘게 알리면 단계가 올라가요.</li>
+        </ol>
+        <h3>단계는 이렇게 읽어요</h3>
+        <ul class="legend">
+          <li><span class="chip lv-chip lv-safe">괜찮아요</span><span>비와 하천 수위가 평소와 같아요. 비가 오기 시작하면 바로 바뀌어요</span></li>
+          <li><span class="chip lv-chip lv-info">비 조심</span><span>센 비가 시작됐거나 하천이 불어나요. 조용히 지켜봐요 (담당자 단계: 지켜보기)</span></li>
+          <li><span class="chip lv-chip lv-watch">다른 길 추천</span><span>물이 찰 것으로 계산돼요. 가급적 다른 길로 가세요 (우회 고려)</span></li>
+          <li><span class="chip lv-chip lv-danger">돌아가세요</span><span>출동 준비 기준(5cm)까지 1시간 안쪽이에요. 곧 통제될 수 있어요 (우회 권장)</span></li>
+          <li><span class="chip lv-chip lv-stop">들어가지 마세요</span><span>30분 안쪽이거나 하천이 넘칠 수 있어요 (진입 자제 권고)</span></li>
+        </ul>
+        <h3>어떻게 계산하나요</h3>
+        <p>비는 예측하지 않아요. 기상청 관측·예보, 전국 우량계, 홍수통제소 하천 수위를 5분마다 받아 지하차도에 물이 얼마나 빨리 차는지 계산해요. 물이 5cm 차는 시각을 기준으로 단계를 봐요. 이 정보는 참고용이며 기상특보·재난문자·도로 통제를 대신하지 않아요. 예측이 놓쳐도 국가교통정보센터 통제 정보나 주민 제보가 들어오면 바로 단계를 올려요.</p>
+        <h3 id="trust">왜 믿을 수 있나요</h3>
+        <ul class="evi">
+          <li><b>34<small>/85건</small></b><span>2023~2024년 실제 침수 85건 중 34건에서 3시간 안에 먼저 '우회 고려' 이상이 켜졌어요. 단순 비 규칙도 34건이에요. 알림이 켜진 시간은 한 곳당 한 여름 앱 16.1시간, 단순 비 규칙 4.2시간이에요.</span></li>
+          <li><b>32<small>/69건</small></b><span>참고값 2025~2026년: 69건 중 32건이에요. 단순 비 규칙은 35건이에요. 켜진 시간은 앱 7.0시간, 단순 비 규칙 3.2시간이에요.</span></li>
+          <li><b>167<small>분</small></b><span>2023 오송 사고 날을 다시 계산하면 유입 시작(08:27경)보다 167분 먼저 '진입 자제 권고'가 나와요. 비 기준 단순 규칙(01:30)과 호우특보(전날부터)는 더 먼저 켜져 있었어요. 사고 뒤에 정한 규칙으로 한 재현이에요.</span></li>
+          <li><b>34<small>/44곳</small></b><span>부품 검증: 하천 수위 AI가 1시간 뒤 오차를 24.3cm에서 22.4cm로 줄였어요. 좋아진 34곳에만 써요.</span></li>
+        </ul>
+        <h3>한계</h3>
+        <ul class="lims">
+          <li>사고를 다시 계산한 사례는 아직 몇 건뿐이에요.</li>
+          <li>펌프 용량이 확인되지 않은 지하차도가 대부분이에요. 그런 곳은 물 높이를 계산하지 않고 비와 하천 상황으로만 알려요.</li>
+          <li>좁은 곳에 갑자기 쏟아지는 비는 놓칠 수 있어요.</li>
+          <li>헛알림이 아직 많아요. 소리 알림 10번 중 9번 넘게는 실제 통제로 이어지지 않았어요.</li>
+        </ul>
+        <p>일부 AI 모델은 위 기간을 포함해 학습했고, 2023~2024년은 해제 규칙을 고른 기간이에요. <a class="rlink" href="/report.html">공개 성적표 전체 보기</a></p>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary><span class="lt"><b>개인정보와 이용 통계</b><span>위치는 이 기기 안에서만 써요</span></span></summary>
+      <div class="fold-b">
+        <h3>위치</h3>
+        <p>위치는 이 기기에서만 계산하고 서버로 보내지 않아요. 회원가입도 없어요. 우회 길찾기를 쓸 때만 입력한 장소와 출발·도착 위치가 지도 업체(네이버, 브이월드)로 전달되고, 우리 서버는 저장하지 않아요.</p>
+        <h3>제보와 의견</h3>
+        <p>현장 제보는 지하차도, 제보 종류, 시각만 저장해요. 같은 사람이 여러 번 누른 것을 거르려고 하루마다 바뀌는 익명 값만 써요. 의견은 누른 항목과 적은 글만 저장해요.</p>
+        <h3>알림</h3>
+        <p>알림을 켰을 때만 브라우저가 만든 알림 주소와 지켜보는 지하차도 목록을 저장해요. 알림을 끄면 지워져요. 아이폰은 홈 화면에 추가한 뒤에 쓸 수 있어요.</p>
+        <h3>이용 통계</h3>
+        <p>어떤 화면과 버튼을 썼는지 날짜별 횟수만 모아요. 검색어와 위치는 보내지 않아요.</p>
+        <label class="optout"><input type="checkbox" id="evOff"> 이용 통계 보내지 않기</label>
+        <p><a class="rlink" href="/privacy.html">개인정보처리방침과 자료 출처</a></p>
+      </div>
+    </details>
+
+    <div class="card txt" id="fb">
+      <span class="card-t">이 앱 어땠나요</span>
+      <p class="note">해당하는 걸 모두 눌러 주세요. 누른 횟수만 익명으로 모아요.</p>
+      <div class="fb-g" role="group" aria-label="이 앱 어땠나요">
+        <button type="button" data-fb="fb_useful">출발 전에 판단하는 데 도움이 돼요</button>
+        <button type="button" data-fb="fb_easy">한눈에 이해하기 쉬워요</button>
+        <button type="button" data-fb="fb_trust">믿을 만해요</button>
+        <button type="button" data-fb="fb_meh" class="neg">별로 쓸모없어 보여요</button>
+        <button type="button" data-fb="fb_sad" class="neg">아쉬운 점이 있어요</button>
+      </div>
+      <div id="fbBox" class="fb-box">
+        <label for="fbText" class="note">하고 싶은 말 (선택, 200자)</label>
+        <textarea id="fbText" maxlength="200" rows="3" placeholder="예: 알림이 너무 자주 와요"></textarea>
+        <button id="fbSend" class="btn wide" type="button">보내기</button>
+        <p class="note">이름이나 전화번호는 적지 마세요. <a class="rlink" href="/survey.html">1분 설문</a></p>
+      </div>
+      <p id="fbThanks" class="note" hidden>고마워요. 앱을 고치는 데 쓸게요.</p>
+    </div>
+    <p class="foot">2026 AI·디지털 기반 사회문제 해결 챌린지 출품작이에요. 정부 서비스가 아닌 민간 참고 정보예요. 자료: 기상청, 홍수통제소, 국토교통부, 브이월드</p>
+  </div>
+</section>
+
+<nav id="nav" class="nav" aria-label="하단 메뉴">
+  <a href="#/" data-tab="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg><span>홈</span></a>
+  <a href="#/map" data-tab="map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3Z"/><path d="M9 3v15M15 6v15"/></svg><span>지도</span></a>
+  <a href="#/bell" data-tab="bell"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>지켜보기</span></a>
+  <a href="#/info" data-tab="info"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>안내</span></a>
+</nav>
+<script src="/citizen2.js"></script>
+</body>
+</html>

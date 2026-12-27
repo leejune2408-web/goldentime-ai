@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E1D3A">
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/citizen2.css">
+<link rel="stylesheet" href="/drive.css">
+<title>운전 모드와 노선 감시 · 골든타임 AI</title>
+</head>
+<body class="dv">
+<div class="dwrap">
+  <header class="dhead">
+    <a class="back" href="/citizen2.html">홈</a>
+    <h1 id="hTitle">운전 모드와 노선 감시</h1>
+    <div class="dtabs" role="tablist">
+      <button id="tabDrive" type="button" role="tab" aria-selected="true">운전 모드</button>
+      <button id="tabRoute" type="button" role="tab" aria-selected="false">노선 감시</button>
+      <label class="dlang"><span class="sr">언어</span><select id="lang" aria-label="언어 / Language"></select></label>
+    </div>
+  </header>
+
+  <section id="pDrive" class="dpanel">
+    <div id="dBanner" class="dbanner lv0" aria-live="assertive">
+      <span id="bLv" class="blv">대기 중</span>
+      <b id="bMain">시작을 누르면 앞쪽 지하차도를 살펴요</b>
+      <span id="bSub" class="bsub"></span>
+    </div>
+    <div class="dctl">
+      <button id="btnStart" class="btn wide" type="button">운전 모드 시작</button>
+      <button id="btnTest" class="btn ghost" type="button">소리 확인</button>
+    </div>
+    <p id="testNote" class="dnote" hidden></p>
+    <label class="dsel"><span>가는 길</span><select id="selRoute"><option value="">저장한 노선 없음 (진행 방향 앞쪽 3km)</option></select></label>
+    <ul id="dNear" class="list dnear"></ul>
+    <p id="dStat" class="note"></p>
+    <details class="fold">
+      <summary><span class="lt"><b>이렇게 써요</b><span>화면을 켠 채 거치대에 두세요</span></span></summary>
+      <div class="fold-b">
+        <ol class="steps">
+          <li>출발 전에 시작을 눌러 두면 앞쪽에 우회 고려 이상인 지하차도가 다가올 때 소리와 큰 글씨로 알려요. 같은 곳은 다시 말하지 않아요.</li>
+          <li>화면이 꺼지면 위치와 음성이 멈출 수 있어요. 화면을 켠 채 거치대에 두고, 운전 중에는 만지지 마세요.</li>
+          <li>앱을 닫아 둔 동안은 '지켜보는 곳' 알림이 대신 알려요.</li>
+        </ol>
+        <p>위치는 이 기기 안에서만 써요. 다른 길은 <a class="rlink" href="https://map.kakao.com" rel="noopener">카카오맵</a>이나 <a class="rlink" href="https://map.naver.com" rel="noopener">네이버 지도</a>에서 찾아 주세요.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="pRoute" class="dpanel" hidden>
+    <div class="card">
+      <span class="card-t">다니는 길 저장하기</span>
+      <p class="note">버스, 화물차 배차나 출퇴근 길을 저장하면 그 길 위 지하차도 상태를 한눈에 보여 줘요. 저장은 이 기기 안에만 돼요.</p>
+      <div class="rt-row"><input id="wFrom" class="rt-in" type="search" placeholder="출발 장소나 주소" autocomplete="off"><button id="wHere" class="rt-mini" type="button">내 위치</button></div>
+      <ul id="wFromList" class="rt-sug" hidden></ul>
+      <div class="rt-row"><input id="wTo" class="rt-in" type="search" placeholder="도착 장소나 주소" autocomplete="off"></div>
+      <ul id="wToList" class="rt-sug" hidden></ul>
+      <div class="rt-row"><input id="wName" class="rt-in" type="text" maxlength="20" placeholder="노선 이름 (예: 7번 버스)" autocomplete="off"></div>
+      <button id="wSave" class="btn wide" type="button" disabled>이 길 저장</button>
+      <p id="wMsg" class="note" hidden></p>
+    </div>
+    <ul id="wList" class="wlist"></ul>
+    <p id="wEmpty" class="empty">저장한 노선이 아직 없어요.</p>
+    <p id="wFresh" class="fresh"></p>
+    <p class="foot">경로는 네이버 지도가 준 가장 빠른 길이에요. 실제 운행 경로와 다르면 지하차도가 빠지거나 더 들어갈 수 있어요.</p>
+  </section>
+</div>
+<script src="/drive_core.js"></script>
+<script src="/drive.js"></script>
+</body>
+</html>

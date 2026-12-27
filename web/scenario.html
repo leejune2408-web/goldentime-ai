@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#EDF1F7">
+<link rel="stylesheet" href="/citizen2.css">
+<link rel="stylesheet" href="/scenario.css">
+<title>만약 ~라면 (시나리오, 예보 아님) · 골든타임 AI</title>
+</head>
+<body class="scn">
+<div class="wrap">
+  <a class="back" href="/">홈</a>
+  <h1 class="h1">만약 ~라면</h1>
+  <p class="scn-flag" role="note">시나리오(예보 아님)</p>
+  <p class="note">가정해서 계산해 보는 화면이에요. 단계와 알림에는 쓰지 않아요.</p>
+
+  <div class="card">
+    <label class="card-t" for="q">지하차도 고르기</label>
+    <input id="q" class="scn-in" type="search" placeholder="이름이나 동네 (한 글자도 돼요)" autocomplete="off">
+    <div id="qchips" class="chips" role="group" aria-label="지역으로 고르기"></div>
+    <ul id="qlist" class="scn-sug" hidden></ul>
+    <button id="qmore" class="more" type="button" hidden>더 보기</button>
+    <p id="site" class="scn-site">아직 고르지 않았어요</p>
+  </div>
+
+  <div id="body" hidden>
+    <fieldset class="card scn-radio">
+      <legend class="card-t">만약 이런 일이 생기면</legend>
+      <label><input type="radio" name="what" value="breach" checked> 제방 붕괴</label>
+      <label><input type="radio" name="what" value="overflow"> 하천 월류</label>
+      <label><input type="radio" name="what" value="pump"> 펌프 정지</label>
+      <label><input type="radio" name="what" value="gate"> 수문 폐쇄</label>
+    </fieldset>
+
+    <section class="card" aria-live="polite">
+      <span id="wTitle" class="card-t">-</span>
+      <p id="wWhy" class="scn-why">-</p>
+      <ul id="wHere" class="scn-ul"></ul>
+      <div id="wRec" class="scn-rec" hidden><b id="wRecT"></b><ul id="wRecL" class="scn-ul"></ul></div>
+    </section>
+
+    <section class="card">
+      <span class="scn-tag">시나리오(예보 아님)</span>
+      <span class="card-t">큰비를 이 지점에 넣어 보기</span>
+      <p class="note">50년·100년 빈도 비, 실제로 내린 기록 비 중에서 골라요.</p>
+      <label class="card-t" for="rain">넣을 비</label>
+      <select id="rain" class="scn-in"><option value="">고르세요</option></select>
+      <p id="rSrc" class="note" hidden></p>
+      <p id="rMsg" class="scn-why" hidden></p>
+      <div id="r3d" class="scn-3d" hidden>
+        <div class="scn-3d-btns" id="r3dCase" role="group" aria-label="펌프 조건 고르기">
+          <button type="button" data-c="off" aria-pressed="true">펌프가 멈추면</button>
+          <button type="button" data-c="on" aria-pressed="false">펌프가 돌면</button>
+        </div>
+        <div id="r3dBox" class="scn-3d-cv"><canvas id="r3dCv" aria-label="시나리오 비를 넣었을 때 지하차도에 물이 차는 모습(3D 모식도, 예보 아님)"></canvas><span id="r3dMsg" class="scn-3d-msg">3D 불러오는 중</span><span class="scn-3d-flag">시나리오(예보 아님)</span></div>
+        <div class="scn-3d-btns" id="r3dTime" role="group" aria-label="시간 고르기">
+          <button type="button" data-i="0" aria-pressed="true">지금</button><button type="button" data-i="1" aria-pressed="false">30분</button><button type="button" data-i="2" aria-pressed="false">1시간</button><button type="button" data-i="3" aria-pressed="false">2시간</button>
+        </div>
+        <div class="scn-big" aria-live="polite">
+          <span id="r3dWhen" class="scn-big-w">-</span>
+          <b id="r3dCm" class="scn-big-n">-</b>
+          <span id="r3dSay" class="scn-big-s">-</span>
+          <div class="scn-cmp"><span>펌프가 돌면</span><b id="r3dOn">-</b><span>펌프가 멈추면</span><b id="r3dOff">-</b></div>
+        </div>
+        <p id="r3dCap" class="scn-cap">-</p>
+      </div>
+      <details id="rMore" class="dfold" hidden><summary>계산 근거 보기</summary>
+        <p id="r3dRain" class="note">-</p>
+        <div id="rRes" hidden></div>
+        <ul id="rLim" class="scn-ul small"></ul>
+        <div id="rIn" class="ginp" hidden></div>
+      </details>
+    </section>
+  </div>
+  <p class="foot">참고용이에요. 현장 안내와 통제를 먼저 따르세요.</p>
+</div>
+<script src="/scenario.js"></script>
+</body>
+</html>
